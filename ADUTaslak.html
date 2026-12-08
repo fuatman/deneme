@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADÜ Taslağı, Selçuk ve Çukurova Üniversiteleri Akademik Kriterler Kıyaslaması</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --secondary: #0f172a;
+            --teal: #0f766e;
+            --teal-light: #f0fdfa;
+            --slate-accent: #334155;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 1.75rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .badge-top {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: #bfdbfe;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+        header h1 {
+            font-size: 1.4rem;
+            line-height: 1.3;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.25rem 0;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+        .btn-filter, .btn-action {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-filter.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .btn-action {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+            font-size: 0.8rem;
+        }
+        .summary-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 1rem 1.15rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .summary-box h2 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 0.35rem;
+        }
+        .summary-box p {
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .kpi-card .uni-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        .kpi-card .uni-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--secondary);
+        }
+        .kpi-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+        .accordion-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .accordion-header {
+            width: 100%;
+            background: var(--card);
+            border: none;
+            padding: 1rem 1.15rem;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--secondary);
+            gap: 0.75rem;
+        }
+        .accordion-header:hover {
+            background: #f1f5f9;
+        }
+        .accordion-header .tag {
+            font-size: 0.72rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-weight: 600;
+            background: var(--primary-light);
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .accordion-header .tag.teal {
+            background: var(--teal-light);
+            color: var(--teal);
+        }
+        .accordion-icon {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: transform 0.25s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-body {
+            display: none;
+            padding: 0 1.15rem 1.15rem 1.15rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin: 0.75rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 620px;
+        }
+        th {
+            background: #1e3a8a;
+            color: #fff;
+            text-align: left;
+            padding: 0.65rem 0.75rem;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.65rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        ul.clean-list {
+            padding-left: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        ul.clean-list li {
+            margin-bottom: 0.55rem;
+            font-size: 0.92rem;
+        }
+        .note-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .note-card h4 {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+        .note-card p {
+            font-size: 0.89rem;
+            color: var(--text);
+        }
+        .summary-footer-box {
+            background: var(--teal-light);
+            border: 1px solid #99f6e4;
+            border-left: 4px solid var(--teal);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .summary-footer-box h3 {
+            color: #115e59;
+            font-size: 0.98rem;
+            margin-bottom: 0.4rem;
+        }
+        .summary-footer-box ul {
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: #134e4a;
+        }
+        .summary-footer-box li { margin-bottom: 0.35rem; }
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 2rem;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.2rem; }
+            .accordion-header { font-size: 0.94rem; padding: 0.85rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="badge-top">ADÜ Bilim Kurulu Bilgi Notu • Aralık 2026</div>
+        <h1>Aydın Adnan Menderes Üniversitesi Taslağı ile Selçuk Üniversitesi ve Çukurova Üniversitesi Öğretim Üyeliğine Yükseltilme ve Atanma Kriterleri Kıyaslaması</h1>
+        <p>Tüm Temel Alan Grupları (Grup 1–4) ve Sosyal Bilimler Özel İncelemesi</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="controls-bar">
+        <div class="filter-group">
+            <button class="btn-filter active" onclick="filterSections('all', this)">Tümü</button>
+            <button class="btn-filter" onclick="filterSections('sosyal', this)">Sosyal & Yönetim Bilimleri</button>
+            <button class="btn-filter" onclick="filterSections('fen', this)">Fen / Sağlık / Müh.</button>
+            <button class="btn-filter" onclick="filterSections('degerlendirme', this)">Yapısal Farklar</button>
+        </div>
+        <div class="filter-group">
+            <button class="btn-action" onclick="toggleAll(true)">Tümünü Aç</button>
+            <button class="btn-action" onclick="toggleAll(false)">Tümünü Kapat</button>
+        </div>
+    </div>
+
+    <div class="summary-box">
+        <h2>Karşılaştırmalı Genel Bakış</h2>
+        <p>Bu çalışma, <strong>ADÜ Taslağını</strong> köklü devlet üniversiteleri olan <strong>Selçuk Üniversitesi</strong> (04.04.2024 YÖK Onaylı) ve araştırma üniversitesi statüsündeki <strong>Çukurova Üniversitesi</strong> (01.01.2026 tam yürürlüklü) yönergeleriyle kıyaslamaktadır. İnceleme sonucunda üç kurumun birbirinden farklı değerlendirme felsefeleri benimsediği görülmektedir: <strong>ADÜ Taslağı</strong> yüksek taban puanlar ve zorunlu yapısal ön koşullara (yurt dışı deneyimi, kurum dışı proje, tez danışmanlığı); <strong>Selçuk Üniversitesi</strong> 12 alanlı alt baraj ve tavan puan (kotasyon) sistemine; <strong>Çukurova Üniversitesi</strong> ise Q1/Q2 dergi ve iş birliği teşvikleri ile muafiyet mekanizmalarına dayanmaktadır.</p>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="uni-name">ADÜ Taslağı</div>
+            <div class="uni-title">Yüksek Taban Puan + Zorunlu Ön Koşul</div>
+            <p><strong>Taban Puanlar:</strong> 100–200 (Dr. Öğr. Üy.) / 200–400 (Doç.) / 350–550 (Prof.).<br><strong>Ön Koşullar:</strong> 89 gün yurt dışı + Kurum dışı proje (BAP hariç) + Tez danışmanlığı.</p>
+        </div>
+        <div class="kpi-card">
+            <div class="uni-name">Selçuk Üniversitesi</div>
+            <div class="uni-title">12 Alanlı Kotasyon (Tavan Puan) Modeli</div>
+            <p><strong>Taban Puanlar:</strong> 70 (Dr. Öğr. Üy.) / 140 (Doç.) / 280 (Prof.).<br><strong>Yapısal Özellik:</strong> Her kategoriye konulan tavan puanlar ve alan içi zorunlu alt barajlar.</p>
+        </div>
+        <div class="kpi-card">
+            <div class="uni-name">Çukurova Üniversitesi</div>
+            <div class="uni-title">Araştırma Üniversitesi & Etki Modeli</div>
+            <p><strong>Taban Puanlar:</strong> Doç. 50–240 / Prof. 50–300.<br><strong>Yapısal Özellik:</strong> Sosyal/Hukuk/İlahiyat/Filoloji'de tek Q1/Q2 makalesine puan ve sayı muafiyeti.</p>
+        </div>
+    </div>
+
+    <!-- Accordion 1: Genel Çerçeve -->
+    <div class="accordion-item open" data-cat="genel">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>1. Genel İdari Çerçeve ve Süreç Kıyaslaması</span>
+            <span class="tag">Tüm Üniversite</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-body">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Değerlendirme Boyutu</th>
+                            <th>ADÜ Taslağı</th>
+                            <th>Selçuk Üniversitesi</th>
+                            <th>Çukurova Üniversitesi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Alan Yapısı</strong></td>
+                            <td>Birim bazlı <strong>4 Ana Grup</strong> (Grup 1–4)</td>
+                            <td><strong>12 Ayrı Temel Alan</strong> (Her alanın kendi özel şart tablosu var)</td>
+                            <td><strong>12 Ayrı Doçentlik Temel Alanı</strong> (Ortak puan tablosu + alana özgü muafiyetler)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Yabancı Dil Barajı</strong></td>
+                            <td>ÜAK başvuru yılı asgari puanı</td>
+                            <td>Türkçe bölümler: <strong>65 puan</strong><br>%30-%100 Yabancı Dil: <strong>85 + Ders Sunuşu</strong></td>
+                            <td>Tüm programlar için asgari <strong>70 puan</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dr. Öğr. Üyesi Süre ve Yeniden Atama</strong></td>
+                            <td><strong>2 yıl</strong> süreli atama.<br>Yeniden atama: Grup 1 (2 yayın+80p), Grup 2 (1 yayın+60p), Grup 3-4 (1 yayın+40p)</td>
+                            <td><strong>2 yıl</strong> süreli atama.<br>Yeniden atama: Genel 35 puan + alana özgü makale, bildiri, atıf/proje şartları</td>
+                            <td><strong>4 yıl</strong> süreli atama.<br>Yeniden atama: İlk atama ölçütlerinin sonraki çalışmalarla aynen sağlanması</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deneme Dersi / Başvuru</strong></td>
+                            <td>Dr. Öğr. Üyesi için <strong>Deneme Dersi zorunlu</strong> (min. 70/100) + <strong>Niyet Mektubu</strong></td>
+                            <td>Sadece %30-%100 yabancı dille eğitim veren bölümlerde yabancı dilde ders sunuşu</td>
+                            <td>Doçentlik sözlü sınavı kaldırılmıştır. Süreç tamamen elektronik (ABSİS)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deneyim ve Ders Verme</strong></td>
+                            <td>Doç: Doktora sonrası 3 yıl (6 dönem) + 4 dönem 2 farklı ders.<br>Prof: Doçentlik sonrası 4 yıl (8 dönem) + 6 dönem 2 farklı ders</td>
+                            <td>Doç: Min. 2 yıl öğretim elemanı görevi.<br>Prof: Doçentlik sonrası 5 yıl (min. 3 yılı öğretim elemanı)</td>
+                            <td>Prof: Doçentlik sonrası 5 yılın en az 3 yılını ilgili temel alanda öğretim üyesi olarak çalışma</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accordion 2: Sosyal Bilimler -->
+    <div class="accordion-item open" data-cat="sosyal">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>2. Sosyal, Beşeri ve İdari Bilimler (Yönetim Bilimleri Dâhil) & Eğitim Bilimleri</span>
+            <span class="tag">Grup 2 Odak</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-body">
+            <p style="font-size:0.9rem; margin-bottom:0.5rem;">ADÜ Taslağında Grup 2 altında toplanan Sosyal, Beşeri ve İdari Bilimler (işletme, yönetim bilimleri, iktisat, siyaset bilimi, iletişim, turizm vb.) ile Eğitim Bilimleri alanlarının kadro bazlı kıyaslaması:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kadro</th>
+                            <th>ADÜ Taslağı (Grup 2)</th>
+                            <th>Selçuk Üni. (Sosyal / Eğitim)</th>
+                            <th>Çukurova Üni. (Sosyal / Eğitim)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Dr. Öğr. Üyesi</strong></td>
+                            <td>• <strong>150 Puan</strong> (Son 5 yıl)<br>• Min. 3 yayın (1'i tezden, 1'i başlıca yazar); A1.1–A1.4'ten min. 60 puan<br>• <strong>89 gün yurt dışı</strong> (yoksa +1 yayın veya 225 puan)<br>• <strong>Deneme dersi</strong> (min. 70/100)</td>
+                            <td>• <strong>70 Puan</strong><br>• Sosyal: Makale 30p (1 başlıca yazar) + Atıf 15p + Proje 4p + Bildiri 5p<br>• Eğitim: Uluslararası makale 20p + Ulusal makale 20p + Tezden 5p</td>
+                            <td>• Puan barajı yok<br>• Sosyal: En az 1'i WoS CC (ESCI hariç) min. 3 makale (Q1–Q3'te 1 başlıca yazar varsa bu şart aranmaz) + 1 bildiri<br>• Eğitim: WoS CC Q1–Q3'te başlıca yazar 1 makale + 1 bildiri</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Doçent</strong></td>
+                            <td>• <strong>300 Puan</strong> (Doktora sonrası)<br>• Min. 4 yayın; A1.1–A1.4'ten min. 200p<br>• <strong>Kurum dışı proje</strong> (BAP hariç, yoksa +1 yayın)<br>• <strong>89 gün yurt dışı</strong> (yoksa +1 yayın)<br>• <strong>1 tamamlanmış tez</strong> (yoksa +1 yayın)</td>
+                            <td>• <strong>140 Puan</strong> (120'si doktora sonrası)<br>• Sosyal: Makale 60p (1 uluslararası başlıca yazar) + Proje 8p + Atıf 15p + Bildiri 6p + Ders 4p<br>• Eğitim: Uluslararası 40p + Ulusal 40p + Atıf 15p + Proje 4p</td>
+                            <td>• Sosyal: <strong>120 Puan</strong> + Min. 5 makale (1'i ESCI hariç WoS CC, 3'ü başlıca yazar). <em>Q1 veya Q2'de 1 başlıca yazar makale varsa puan ve yayın şartı aranmaz.</em><br>• Eğitim: <strong>180 Puan</strong> + Q1–Q3'te 3 makale<br>• Ortak: Kurum dışı proje (yoksa kitap/yayın) + Ek 4'ten 5 etkinlik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Profesör</strong></td>
+                            <td>• <strong>450 Puan</strong> (Doçentlik sonrası)<br>• Min. 5 yayın (3'ü başlıca yazar); A1.1–A1.4'ten min. 200p<br>• <strong>Kurum dışı projede yürütücülük</strong> (yoksa +1 yayın)<br>• <strong>89 gün yurt dışı</strong> (yoksa +1 yayın)<br>• <strong>2 YL veya 1 Dr tezi</strong> (yoksa +1 yayın)</td>
+                            <td>• <strong>280 Puan</strong> (140'ı doçentlik sonrası)<br>• Sosyal: Makale 80p (1 uluslararası başlıca yazar) + Tez 6p + Proje 8p + Atıf 20p<br>• Eğitim: Uluslararası 40p + Ulusal 40p + Proje yürütücülük 8p + Atıf 20p</td>
+                            <td>• Sosyal: <strong>150 Puan</strong> + Min. 7 makale (1'i ESCI hariç WoS CC, 3'ü başlıca yazar). <em>Q1'de 1 başlıca yazar makale varsa puan ve yayın şartı aranmaz.</em><br>• Eğitim: <strong>240 Puan</strong> + Q1–Q3'te 3 makale<br>• Ortak: Kurum dışı proje (yoksa kitap/yayın) + Ek 4'ten 7 etkinlik</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accordion 3: Fen, Mühendislik, Sağlık ve Ziraat -->
+    <div class="accordion-item" data-cat="fen">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>3. Fen, Mühendislik, Sağlık ve Ziraat Alanları (ADÜ Taslağı Grup 1)</span>
+            <span class="tag">Grup 1</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-body">
+            <ul class="clean-list">
+                <li><strong>Puan ve Yayın Barajları:</strong> ADÜ Taslağı Grup 1'de Dr. Öğr. Üyesi için <strong>200 puan / 3 yayın</strong> (min. 2 başlıca yazar), Doçentlik için <strong>400 puan / 4 yayın</strong> (A1.1–A1.4'ten min. 200p) ve Profesörlük için <strong>550 puan / 5 yayın</strong> (min. 3 başlıca yazar) öngörülmektedir. Selçuk Üniversitesi'nde genel barajlar 70 / 140 / 280; Çukurova Üniversitesi'nde ise Doçentlik 240, Profesörlük 300 puandır (Sağlık Bilimleri ile Matematik/İstatistik alanlarında 180 ve 240 puana düşürülmüştür).</li>
+                <li><strong>Telafi Koşulları:</strong> ADÜ Taslağı Grup 1'de yurt dışı deneyim eksikliği yalnızca A1.1–A1.4 (en az TR Dizin veya WoS) kapsamındaki ek yayınla telafi edilebilir. Grup 2'de yer alan "makale puanı eksikse kitap ile tamamlama" seçeneği Grup 1'de bulunmamaktadır.</li>
+                <li><strong>Patent ve İş Birliği Teşvikleri:</strong> Selçuk Üniversitesi Mühendislik alanında alınan her ulusal/uluslararası patent, SCIE kapsamında başlıca yazar olunan bir makale şartına eşdeğer kabul edilmektedir. Çukurova Üniversitesi kurumlar arası/uluslararası iş birlikli Q1/Q2 yayınlara <strong>%25 ek puan</strong> vermekte ve Profesörlükte proje yürütücülüğü olmayanlara Q1/Q2 iş birlikli +2 makale, ilk %10 dilimde +1 makale veya uluslararası patent alternatifi sunmaktadır.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Accordion 4: İlahiyat, GSF, Hukuk, Konservatuar -->
+    <div class="accordion-item" data-cat="fen">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>4. İlahiyat, Güzel Sanatlar, Hukuk ve Konservatuar Alanları (ADÜ Taslağı Grup 3 & 4)</span>
+            <span class="tag">Grup 3 & 4</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-body">
+            <ul class="clean-list">
+                <li><strong>ADÜ Taslağı (Grup 3 ve 4):</strong> İlahiyat ve Güzel Sanatlar (Grup 3) için <strong>100 / 200 / 350 puan</strong> ve 2 / 3 / 4 yayın; Konservatuar (Grup 4) için <strong>100 / 200 / 350 puan</strong> ve 1 / 2 / 3 yayın şartı tanımlanmıştır. Diğer gruplardan farklı olarak A1.5 (diğer ulusal hakemli dergiler) taban makale puanına dâhil edilmiştir; bununla birlikte 89 gün yurt dışı deneyimi ve kurum dışı proje ön koşulları bu gruplar için de geçerlidir.</li>
+                <li><strong>Selçuk Üniversitesi:</strong> Alan özgü çıktıları doğrudan zorunlu tutar. Hukuk ve İlahiyat'ta Doçent/Profesörlük için <strong>tek yazarlı kitap</strong> şarttır. Güzel Sanatlar'da sanatsal etkinliklerden 50 puan (Profesörlükte min. 2 kişisel etkinlik) aranır.</li>
+                <li><strong>Çukurova Üniversitesi:</strong> Hukuk, İlahiyat ve Filoloji alanlarında Doçentlikte ESCI hariç WoS CC, Profesörlükte Q1–Q3 dergilerde başlıca yazar olunan <strong>tek bir makale</strong> ile puan ve yayın barajlarından muafiyet tanınır. Güzel Sanatlar'da Doçent ve Profesörlük 50 puandır ve Ek 3'teki sanat dalı özel şartları aranır.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Accordion 5: Puanlama Metodolojisi -->
+    <div class="accordion-item" data-cat="genel">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>5. Puanlama Metodolojisi, Q Çarpanları ve Yazar Bölüşümü</span>
+            <span class="tag">Teknik Kıyas</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-body">
+            <ul class="clean-list">
+                <li><strong>Dergi Kalitesi (Q Dilimi):</strong> ADÜ Taslağı sabit puan verir (Q1: 100, Q2: 80, Q3: 60, Q4: 40; TR Dizin: 30). Selçuk Üni. düşük taban puanı (SSCI/SCIE: 20, ESCI/Scopus: 15) Q çarpanlarıyla yükseltir (Sosyal/Sağlık/Eğitim'de Q1: 2x, Q2: 1.5x; Mühendislikte Q1: 3x, Q2: 2.5x). Çukurova Üni. en geniş kalite aralığını uygular (İlk %10: 120p, Q1: 90p, Q2: 75p, Q3: 45p, Q4: 15p, ESCI: 10p; iş birlikli yayınlara +%25 ek puan).</li>
+                <li><strong>Çok Yazarlılık Katsayıları:</strong> ADÜ Taslağı sabit düşüş uygular (2 yazarlı: %100 / %90; 3 yazarlı: %90–%80–%70; 4 yazarlı: %70–%50; 5+ yazarlı: %60–%40; <em>sorumlu yazar ilk yazarla aynı puanı alır</em>). Selçuk Üni. Eğitim, Fen, Filoloji, Hukuk, İlahiyat ve Ziraat'te puanı eşit böler; diğer alanlarda 2 yazarlıda 0.8 / 0.5 verir. Çukurova Üni. 2 yazarlıda 0.8 / 0.5; 3+ yazarlıda başlıca yazara %50, diğer yazarlara kalan yarının yazar sayısına bölümünün 1.6 katını verir.</li>
+                <li><strong>Tavan Puan Kısıtı:</strong> Selçuk Üni. neredeyse her kategoriye üst sınır koyarken (Atıf: max 30, Kitap: max 25, Proje: max 20, Kurumsal Katkı: max 25), ADÜ Taslağı sadece ders verme, hakemlik ve jüri/komisyon kalemlerinde (max 100 puan) tavan sınırı uygular.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Accordion 6: Yapısal Farklar ve Değerlendirme Noktaları -->
+    <div class="accordion-item open" data-cat="degerlendirme">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+            <span>6. Bilim Kurulu Değerlendirmesi İçin Öne Çıkan Yapısal Noktalar</span>
+            <span class="tag teal">Karşılaştırmalı Analiz</span>
+            <span class="accordion-icon">▼</span>
+        </button>
+        <div class="accordion-body">
+            <div class="note-card">
+                <h4>1. Kurum Dışı Fonlu Proje Şartı ve BAP Projelerinin Konumu (ADÜ Taslağı Md. 9/m & Md. 13)</h4>
+                <p>ADÜ Taslağında Doçentlik (araştırmacı/yürütücü) ve Profesörlük (yürütücü) başvurularında TÜBİTAK, AB veya Bakanlık gibi kurum dışı fonlu proje şartı aranmakta; üniversite BAP projeleri kapsam dışında tutulmaktadır. Sosyal, Beşeri ve İdari Bilimler (yönetim bilimleri, işletme, iktisat vb.) ile İlahiyat ve Güzel Sanatlar alanlarında kurum dışı fon dağılımı Fen ve Sağlık bilimlerine kıyasla daha sınırlıdır. Çukurova Üniversitesi proje şartını karşılayamayanlara kitap/kitap bölümü veya iş birlikli yayın alternatifi sunarken, ADÜ Taslağında bu eksiklik ancak ek 1 yayın ile telafi edilebilmektedir.</p>
+            </div>
+            <div class="note-card">
+                <h4>2. En Az 89 Günlük Yurt Dışı Araştırma Deneyimi Koşulu (ADÜ Taslağı Md. 10)</h4>
+                <p>ADÜ Taslağında tüm öğretim üyesi kadroları için doktora sonrası en az 89 gün yurt dışı deneyimi ön koşul olarak yer almakta, bu koşul sağlanamadığında ek 1 yayın veya taban puanın %50 fazlası istenmektedir. Selçuk Üniversitesi'nde bu faaliyet 5 puanlık opsiyonel bir kalem olarak yer alırken, Çukurova Üniversitesi'nde zorunlu bir kriter olarak bulunmamaktadır.</p>
+            </div>
+            <div class="note-card">
+                <h4>3. Dergi Kalitesi (Q Dilimi) ve Yayın Sayısı Muafiyeti Yaklaşımı</h4>
+                <p>Çukurova Üniversitesi; Sosyal Bilimler, Hukuk, İlahiyat ve Filoloji alanlarında Q1 (Doçentlikte Q2) sınıfı bir dergide başlıca yazar olarak yayın yapan adaylara puan ve yayın sayısı barajlarından muafiyet tanımaktadır. ADÜ Taslağında ise tek yazarlı Q1 makalesi 100 puanla değerlendirilmekle birlikte, tüm adayların hem yüksek toplam taban puana (300–550 puan) ulaşması hem de yan ön koşulları sağlaması gerekmektedir.</p>
+            </div>
+            <div class="note-card">
+                <h4>4. Lisansüstü Programı Olmayan Birimlerde Tez Danışmanlığı Uygulaması (ADÜ Taslağı Md. 9/n & Md. 12)</h4>
+                <p>ADÜ Taslağı Madde 9/n ile programı olmayan birimlerde C1 puanı aranmayacağı belirtilirken, Madde 12'de tamamlanmış tez danışmanlığı bulunmayan adayların ek 1 yayın yapması öngörülmektedir. Lisansüstü programı veya öğrenci kontenjanı bulunmayan birimler açısından bu iki maddenin uyumlu hâle getirilmesi önem taşımaktadır.</p>
+            </div>
+            <div class="note-card">
+                <h4>5. Dr. Öğretim Üyeliği Atama Süresi ve Sorumlu Yazar Eşitliği (ADÜ Taslağı Md. 9/g & EK-2)</h4>
+                <p>Dr. Öğretim Üyesi atama süresi ADÜ Taslağında ve Selçuk Üniversitesi'nde 2 yıl, Çukurova Üniversitesi'nde 4 yıl olarak belirlenmiştir. Ayrıca ADÜ Taslağı EK-2'de sorumlu yazarın ilk yazar ile aynı puanı alacağı hükme bağlanmıştır; bu düzenleme Selçuk ve Çukurova üniversitelerindeki yalnızca ilk yazar veya tez danışmanını "başlıca yazar" sayan yaklaşımdan farklılaşmaktadır.</p>
+            </div>
+
+            <div class="summary-footer-box">
+                <h3>Bilim Kurulu Gündeminde Değerlendirilebilecek Başlıklar</h3>
+                <ul>
+                    <li><strong>Yurt Dışı Deneyimi:</strong> 89 günlük yurt dışı araştırma deneyiminin zorunlu ön koşul mu yoksa teşvik puanı mı olarak konumlandırılacağı,</li>
+                    <li><strong>Proje Kapsamı:</strong> Üniversite BAP yürütücülüğünün proje kriterine dâhil edilmesi ve Sosyal Bilimler için kitap/yayın alternatifinin tanımlanması,</li>
+                    <li><strong>Kalite Teşviki:</strong> Q1 ve Q2 dergilerde yayımlanan başlıca yazarlı makaleler için ilave teşvik veya muafiyet seçenekleri,</li>
+                    <li><strong>Birim Farklılıkları:</strong> Lisansüstü programı olmayan birimlerdeki öğretim üyelerinin tamamlanmış tez danışmanlığı şartı karşısındaki durumu.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ADÜ Bilim Kurulu Üyeleri İçin Hazırlanmıştır • Kaynak: ADÜ Taslağı, Selçuk Üni. (2024) ve Çukurova Üni. (2026) Yönergeleri
+    </footer>
+
+</div>
+
+<script>
+    function toggleAccordion(btn) {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+    }
+
+    function toggleAll(openState) {
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            if (openState) {
+                item.classList.add('open');
+            } else {
+                item.classList.remove('open');
+            }
+        });
+    }
+
+    function filterSections(cat, btn) {
+        document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            if (cat === 'all' || item.getAttribute('data-cat') === cat || (cat === 'sosyal' && item.getAttribute('data-cat') === 'degerlendirme')) {
+                item.style.display = 'block';
+                item.classList.add('open');
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
